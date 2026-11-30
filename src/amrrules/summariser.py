@@ -406,33 +406,92 @@ class SummaryEntry:
         except Exception as e:
             raise ValueError(f"Error evaluating logic string: {logic_string}") from e
 
+#def order_summary_objs(objs):
+#    """
+#    Sort a list of summaryEntry objects first by drug_class (alphabetically, with 'antibiotic efflux', followed by 'unassigned markers', with 'partial' last),
+#    then by drug (alphabetically, '-' last).
+#    """
+#    def drug_class_sort_key(obj):
+#        drug_class_lower = getattr(obj, "drug_class", "").lower()
+#        rule_ids = getattr(obj, "ruleIDs", "")
+#        if rule_ids == "none (partial hits)":
+#            return (3, "")  # Last
+#        elif drug_class_lower == "unassigned markers":
+#            return (2, "")  # Second last
+#        elif drug_class_lower == "antibiotic efflux":
+#            return (1, "")  # Third last
+#        else:
+#            return (0, drug_class_lower)  # Alphabetical for all others
+#    
+#    sorted_list = sorted(
+#        objs,
+#        key=lambda o: (
+#            drug_class_sort_key(o),
+#            # For drug: alphabetical, with '-' last
+#            (getattr(o, "drug", "").lower() == "-", getattr(o, "drug", "").lower())
+#        )
+#    )
+#
+#    return sorted_list
+
 def order_summary_objs(objs):
     """
-    Sort a list of summaryEntry objects first by drug_class (alphabetically, with 'antibiotic efflux', followed by 'unassigned markers', with 'partial' last),
-    then by drug (alphabetically, '-' last).
+    Sort a list of summaryEntry objects by drug_class:
+      1. Beta-lactam classes (beta-lactam, then cephalosporins by generation 1-4, then carbapenems)
+      2. All other classes alphabetically
+      3. 'antibiotic efflux'
+      4. 'unassigned markers'
+      5. 'none (partial hits)'
+    Then sort by drug alphabetically, with '-' last.
     """
+
+    CEPH_GEN_ORDER = {
+        "first-generation": 1,
+        "second-generation": 2,
+        "third-generation": 3,
+        "fourth-generation": 4,
+    }
+
     def drug_class_sort_key(obj):
         drug_class_lower = getattr(obj, "drug_class", "").lower()
-        rule_ids = getattr(obj, "ruleIDs", "")
+        rule_ids = getattr(obj, "supporting_rules", "")
+
+        # Tail-end special cases
         if rule_ids == "none (partial hits)":
-            return (3, "")  # Last
-        elif drug_class_lower == "unassigned markers":
-            return (2, "")  # Second last
-        elif drug_class_lower == "antibiotic efflux":
-            return (1, "")  # Third last
-        else:
-            return (0, drug_class_lower)  # Alphabetical for all others
-    
+            return (6, 0, "")
+        if drug_class_lower == "unassigned markers":
+            return (5, 0, "")
+        if drug_class_lower == "antibiotic efflux":
+            return (4, 0, "")
+
+        # Beta-lactam priority group
+        if "beta-lactam" in drug_class_lower:
+            return (0, 0, drug_class_lower)
+
+        if "cephalosporin" in drug_class_lower:
+            # Default to 99 if a cephalosporin string lacks a generation keyword
+            gen_rank = next(
+                (rank for gen, rank in CEPH_GEN_ORDER.items() if gen in drug_class_lower),
+                99
+            )
+            return (1, gen_rank, drug_class_lower)
+
+        if "carbapenem" in drug_class_lower:
+            return (2, 0, drug_class_lower)
+
+        # Standard alphabetical classes
+        return (3, 0, drug_class_lower)
+
     sorted_list = sorted(
         objs,
         key=lambda o: (
             drug_class_sort_key(o),
-            # For drug: alphabetical, with '-' last
             (getattr(o, "drug", "").lower() == "-", getattr(o, "drug", "").lower())
         )
     )
 
     return sorted_list
+
 
 def get_combination_rules(rules, organism, drug_class, drug=None):
     """
