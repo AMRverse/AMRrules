@@ -406,34 +406,6 @@ class SummaryEntry:
         except Exception as e:
             raise ValueError(f"Error evaluating logic string: {logic_string}") from e
 
-#def order_summary_objs(objs):
-#    """
-#    Sort a list of summaryEntry objects first by drug_class (alphabetically, with 'antibiotic efflux', followed by 'unassigned markers', with 'partial' last),
-#    then by drug (alphabetically, '-' last).
-#    """
-#    def drug_class_sort_key(obj):
-#        drug_class_lower = getattr(obj, "drug_class", "").lower()
-#        rule_ids = getattr(obj, "ruleIDs", "")
-#        if rule_ids == "none (partial hits)":
-#            return (3, "")  # Last
-#        elif drug_class_lower == "unassigned markers":
-#            return (2, "")  # Second last
-#        elif drug_class_lower == "antibiotic efflux":
-#            return (1, "")  # Third last
-#        else:
-#            return (0, drug_class_lower)  # Alphabetical for all others
-#    
-#    sorted_list = sorted(
-#        objs,
-#        key=lambda o: (
-#            drug_class_sort_key(o),
-#            # For drug: alphabetical, with '-' last
-#            (getattr(o, "drug", "").lower() == "-", getattr(o, "drug", "").lower())
-#        )
-#    )
-#
-#    return sorted_list
-
 def order_summary_objs(objs):
     """
     Sort a list of summaryEntry objects by drug_class:

@@ -18,7 +18,7 @@ CARBAPENEM	-	ARO:0000020	carbapenem
 CEFIDEROCOL	cefiderocol	ARO:3004474	cephalosporin
 CEFTAROLINE	ceftaroline	ARO:3000651	cephalosporin
 CEFTAZIDIME-AVIBACTAM	ceftazidime-avibactam	ARO:3007072	cephalosporin plus beta-lactamase inhibitor
-CEPHALOSPORIN	-	ARO:0000032	third-generation cephalosporin 
+CEPHALOSPORIN	-	ARO:0000032	third-generation cephalosporin
 CEPHALOTHIN	cefalotin	ARO:3000704	cephalosporin
 CHLORAMPHENICOL	chloramphenicol	ARO:3000385	phenicol antibiotic
 CLARITHROMYCIN	clarithromycin	ARO:0000065	macrolide antibiotic
