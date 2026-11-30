@@ -30,7 +30,8 @@ class SummaryEntry:
         self.gene_context = None
         self.phenotype = None
         self.evidence_grade = None
-        self.markers_rule_nonS = None
+        self.markers_rule_R = None
+        self.markers_rule_I = None
         self.markers_with_norule = None
         self.markers_S = None
         self.supporting_rules = None
@@ -301,9 +302,10 @@ class SummaryEntry:
         
         # for each object, extract the marker and place it into the correct
         # list based on whether it has a rule, no rule, or is wildtype
-        markers_rule_nonS = []
+        markers_rule_R = []
+        markers_rule_I = []
         markers_with_norule = []
-        markers_s = []
+        markers_S = []
 
         # set up a list of processed markers,
         # so we can exclude any duplicate markers from
@@ -328,18 +330,22 @@ class SummaryEntry:
                         marker = '(unknown mechanism)'
                     # only append the markers if the list is empty
                     # if there are other markers (eg nwt acquired) then we don't need to add the unknown or none markers
-                    if g.clinical_category == 'S' and markers_s == []:
-                        markers_s.append(marker)
-                    elif markers_rule_nonS == []:
-                        markers_rule_nonS.append(marker)
+                    if g.clinical_category == 'S' and markers_S == []:
+                        markers_S.append(marker)
+                    elif g.clinical_category == 'R' and markers_rule_R == []:
+                        markers_rule_R.append(marker)
+                    elif g.clinical_category == 'I' and markers_rule_I == []:
+                        markers_rule_I.append(marker)
                     continue
                 # only label core genes if it's a core context with gene presence variation type
                 if g.gene_context == 'core' and g.variation_type == 'Gene presence detected' and flag_core:
                     marker = marker + " (core)"
                 if g.clinical_category == 'S':
-                    markers_s.append(marker)
-                else:
-                    markers_rule_nonS.append(marker)
+                    markers_S.append(marker)
+                elif g.clinical_category == 'R':
+                    markers_rule_R.append(marker)
+                elif g.clinical_category == 'I':
+                    markers_rule_I.append(marker)
             else:
                 markers_with_norule.append(marker)
         
@@ -350,13 +356,16 @@ class SummaryEntry:
                     continue
                 processed_markers.append(marker)
                 if category == 'S':
-                    markers_s.append(marker)
-                else:
-                    markers_rule_nonS.append(marker)
+                    markers_S.append(marker)
+                elif category == 'R':
+                    markers_rule_R.append(marker)
+                elif category == 'I':
+                    markers_rule_I.append(marker)
 
-        self.markers_rule_nonS = ';'.join(markers_rule_nonS) or '-'
+        self.markers_rule_R = ';'.join(markers_rule_R) or '-'
+        self.markers_rule_I = ';'.join(markers_rule_I) or '-'
         self.markers_with_norule = ';'.join(markers_with_norule) or '-'
-        self.markers_S = ';'.join(markers_s) or '-'
+        self.markers_S = ';'.join(markers_S) or '-'
 
     @staticmethod
     def _evaluate_logic_string(logic_string, id_list):

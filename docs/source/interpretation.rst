@@ -140,9 +140,9 @@ The following columns are included:
    clinical category   S/I/R. Highest level of resistance based on markers that match this drug/drug class                                  
    phenotype           Wildtype or nonwildtype. Highest level based on markers that match this drug/drug class                                  
    evidence grade      None/very low/low/moderate/high. Highest grade of evidence for markers that match to the highest interpretation level (nwt > wt, R > I > S) for this drug/drug class. None is used when we have no evidence for the call, as is the case of rule-less markers.                       
-   markers (non-S)     Markers with rules specifying clinical category I or R, separated by ``;``
-   markers (no rule)   Markers with no rule, separated by ``;``                                                                 
-   markers (S)         Markers with rules specifying clinical category S, separated by ``;``                      
+   markers (R)         Markers with rules specifying clinical category R, separated by ``;``
+   markers (I)         Markers with rules specifying clinical category I, separated by ``;``
+   markers (S)         Markers with rules specifying clinical category S, separated by ``;``
    supporting rules    List of IDs for rules that support the interpretation for this drug/drug class, separated by ``;``                                                     
    other rules         List of all other rules encountered for this drug/drug class, separated by ``;``. Off by default, but can be switched on with ``--list-all-rules``.
    organism            Organism whose rules were applied  
@@ -154,7 +154,7 @@ The following columns are included:
 • Marker labels are formatted as ``gene:mutation``, where the mutation is formatted using :ref:`AMRrules syntax <syntax>`
 • If the variation type is ``Gene inactivating mutation`` the marker will be labelled as ``gene:-`` (where the ``-`` implies inactivation or functional loss).
 • If the variation type is ``Gene presence detected``, the marker label will be simply ``gene``. 
-• If ``flag-core`` has been switched on, markers with rules that have ``gene context == 'core'`` will be flagged with ``(core)`` after the marker. This is the case only if the ``variation type`` for that marker is ``Gene presence detected``. eg the core blaSHV gene in *K. pneumoniae* will now be in the ``markers (non-S)`` column as ``blaSHV-11 (core)`` for penicillin beta-lactam.
+• If ``flag-core`` has been switched on, markers with rules that have ``gene context == 'core'`` will be flagged with ``(core)`` after the marker. This is the case only if the ``variation type`` for that marker is ``Gene presence detected``. eg the core blaSHV gene in *K. pneumoniae* will now be in the ``markers (R)`` column as ``blaSHV-11 (core)`` for penicillin beta-lactam.
 
 .. note::
 
