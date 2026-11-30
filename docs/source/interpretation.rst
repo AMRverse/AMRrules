@@ -143,6 +143,7 @@ The following columns are included:
    markers (R)         Markers with rules specifying clinical category R, separated by ``;``
    markers (I)         Markers with rules specifying clinical category I, separated by ``;``
    markers (S)         Markers with rules specifying clinical category S, separated by ``;``
+   markers (no rule)   Markers with no rules, separated by ``;``
    supporting rules    List of IDs for rules that support the interpretation for this drug/drug class, separated by ``;``                                                     
    other rules         List of all other rules encountered for this drug/drug class, separated by ``;``. Off by default, but can be switched on with ``--list-all-rules``.
    organism            Organism whose rules were applied  

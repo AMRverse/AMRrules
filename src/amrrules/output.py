@@ -30,7 +30,7 @@ def write_genome_report(summary_entry_dict, out_dir, out_prefix, list_all_rules)
     # now we want to write out the summary entry report
     # we have all the values we need in each row, under each sample
     summary_output_file = os.path.join(out_dir, out_prefix + '_genome_summary.tsv')
-    summary_output_header = ['sample_name', 'drug', 'drug_class', 'category', 'phenotype', 'evidence_grade', 'markers_rule_R', 'markers_rule_I', 'markers_with_norule', 'markers_S', 'supporting_rules']
+    summary_output_header = ['sample_name', 'drug', 'drug_class', 'category', 'phenotype', 'evidence_grade', 'markers_rule_R', 'markers_rule_I', 'markers_S', 'markers_with_norule', 'supporting_rules']
     if list_all_rules:
         summary_output_header.append('other_rules')
     summary_output_header += ['organism', 'version']
@@ -43,8 +43,8 @@ def write_genome_report(summary_entry_dict, out_dir, out_prefix, list_all_rules)
     'evidence_grade': 'evidence grade',
     'markers_rule_R': 'markers (R)',
     'markers_rule_I': 'markers (I)',
-    'markers_with_norule': 'markers (no rule)',
     'markers_S': 'markers (S)',
+    'markers_with_norule': 'markers (no rule)',
     'supporting_rules': 'supporting rules',
     'other_rules': 'other rules',
     'organism': 'organism',  
