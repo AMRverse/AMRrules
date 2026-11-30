@@ -14,6 +14,14 @@ AMRrules requires:
 Download and install AMRrules
 =============================
 
+Installation from PyPi/conda
+----------------------------
+
+TBD - coming soon!
+
+Installation from source
+------------------------
+
 Currently, AMRrules is only available for installation via source. We recommend you set up a new conda environment.
 
 .. code-block:: bash
@@ -37,7 +45,12 @@ After installation, you must download the AMRrulesDB (contains all the necessary
     
 This will download the relevant databases required for AMRrules to function. You only need to run this **once** after installation, or when updating rules or the external databases (e.g. a new AMRFinderPlus database has been released).
 
-You can update either the rules or the external databases, or all, by running:
+Updating your installation
+--------------------------
+
+When updating your installation from source, re-download the repository and run ``make dev`` again.
+
+You can update either the rules or the external databases, or all, at any time by running:
 
 .. code-block:: bash
 
@@ -103,7 +116,7 @@ Compare these resulting output files to those in ``tests/data/example_output``.
         :class: full-width
 
 Addtional test data
-========================
+===================
 
 Additional test data and example commands can be found on the :ref:`Tests <test>` page.
 
