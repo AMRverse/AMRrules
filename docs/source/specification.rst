@@ -91,13 +91,13 @@ Any `ECO <https://www.evidenceontology.org/>`__ codes can be used, but curators 
 Evidence grade
 ^^^^^^^^^^^^^^
 
-This fields indicates the expert curators' overall assessment of the level of support provided by all evidence considered. It is modelled on the `GRADE <https://book.gradepro.org/>`__ (Grading of Recommendations, Assessment, Development, and Evaluation) approach to assessing the certainty of evidence to guide decision making in healthcare.
+This field indicates the expert curators' overall assessment of the level of support provided by all evidence considered.
 
 AMRrules aims to provide rules to interpret all markers that have been detected in a given species, but in many cases the evidence can be quite limited. The ``evidence grade`` field gives users an overall guide to the strength of evidence, and the ``evidence limitations`` field highlights what kind of evidence is lacking. 
 
 Note that if no experimental evidence is available, the rule should NOT be graded as 'high', even if there is strong evidence of statistical association between genotype and phenotype in natural populations. (Future updates to the rule specification will include additional fields to record quantitative details of genotype/phenotype associations.)
 
-There are four possible 'grades' in AMRrules, these are listed below with guidance on what they mean in the context of AMRrules (modelled on the `GRADE <https://gdt.gradepro.org/app/handbook/handbook.html#h.xr5ac2p2khuq>`__ framework).
+There are four possible 'grades' in AMRrules, these are listed below with guidance on what they mean in the context of AMRrules (inspired by the `GRADE <https://gdt.gradepro.org/app/handbook/handbook.html#h.xr5ac2p2khuq>`__ framework).
 
 Key dimensions on which evidence may be down-rated:
 
