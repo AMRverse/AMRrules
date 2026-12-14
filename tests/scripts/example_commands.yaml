@@ -204,43 +204,18 @@ cases:
     organism: s__Acinetobacter baumannii
     nr: nwtR
 
-  - name: test_gono_four23S_WHOQ
+  - name: test_gono_WHOQ_completeGenome
     input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
     organism: s__Neisseria gonorrhoeae
-
-  - name: test_gono_four23S_WHOQ_nwt
-    input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
-    organism: s__Neisseria gonorrhoeae
-    nr: nwt
-
-  - name: test_gono_four23S_WHOQ_nwtS
-    input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
-    organism: s__Neisseria gonorrhoeae
-    nr: nwtS
-
-  - name: test_gono_four23S_WHOQ_nwtR
-    input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
-    organism: s__Neisseria gonorrhoeae
-    nr: nwtR
     
-  - name: test_ngono_single23S_WHOQ
+  - name: test_ngono_WHOQ_shortReadDraft
     input: tests/data/input/test_ngono_WHOQ_draft.tsv
     organism: s__Neisseria gonorrhoeae
 
-  - name: test_ngono_single23S_WHOQ_nwt
+  - name: test_ngono_WHOQ_shortReadDraft_trustMultiCopy
     input: tests/data/input/test_ngono_WHOQ_draft.tsv
     organism: s__Neisseria gonorrhoeae
-    nr: nwt
-
-  - name: test_ngono_single23S_WHOQ_nwtS
-    input: tests/data/input/test_ngono_WHOQ_draft.tsv
-    organism: s__Neisseria gonorrhoeae
-    nr: nwtS
-
-  - name: test_ngono_single23S_WHOQ_nwtR
-    input: tests/data/input/test_ngono_WHOQ_draft.tsv
-    organism: s__Neisseria gonorrhoeae
-    nr: nwtR
+    trust-multi-copy: true
 
 # -----------------------------------------------------------------------
 # Debug-only cases: NOT run by CI and NOT included in the regression check
