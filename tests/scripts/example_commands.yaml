@@ -208,6 +208,11 @@ cases:
     input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
     organism: s__Neisseria gonorrhoeae
     
+  - name: test_gono_WHOQ_completeGenome
+    input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
+    organism: s__Neisseria gonorrhoeae
+    trust-multi-copy: true
+    
   - name: test_ngono_WHOQ_shortReadDraft
     input: tests/data/input/test_ngono_WHOQ_draft.tsv
     organism: s__Neisseria gonorrhoeae
