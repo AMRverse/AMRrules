@@ -213,6 +213,12 @@ cases:
     organism: s__Neisseria gonorrhoeae
     trust-multi-copy: true
     
+  - name: test_ngono_WHOQ_completeGenome_trustMultiCopy_listAll
+    input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
+    organism: s__Neisseria gonorrhoeae
+    trust-multi-copy: true
+    list-all-rules: true
+    
   - name: test_ngono_WHOQ_shortReadDraft
     input: tests/data/input/test_ngono_WHOQ_draft.tsv
     organism: s__Neisseria gonorrhoeae
