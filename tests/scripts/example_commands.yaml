@@ -208,16 +208,10 @@ cases:
     input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
     organism: s__Neisseria gonorrhoeae
     
-  - name: test_ngono_WHOQ_completeGenome_trustMultiCopy
+  - name: test_ngono_WHOQ_completeGenome_listAll
     input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
     organism: s__Neisseria gonorrhoeae
-    trust-multi-copy: true
-    
-  - name: test_ngono_WHOQ_completeGenome_trustMultiCopy_listAll
-    input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
-    organism: s__Neisseria gonorrhoeae
-    trust-multi-copy: true
-    list-all-rules: true
+    list_all_rules: true
     
   - name: test_ngono_WHOQ_shortReadDraft
     input: tests/data/input/test_ngono_WHOQ_draft.tsv
@@ -226,7 +220,7 @@ cases:
   - name: test_ngono_WHOQ_shortReadDraft_trustMultiCopy
     input: tests/data/input/test_ngono_WHOQ_draft.tsv
     organism: s__Neisseria gonorrhoeae
-    trust-multi-copy: true
+    trust_multi_copy: true
 
 # -----------------------------------------------------------------------
 # Debug-only cases: NOT run by CI and NOT included in the regression check
