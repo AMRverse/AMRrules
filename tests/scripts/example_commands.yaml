@@ -204,11 +204,11 @@ cases:
     organism: s__Acinetobacter baumannii
     nr: nwtR
 
-  - name: test_gono_WHOQ_completeGenome
+  - name: test_ngono_WHOQ_completeGenome
     input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
     organism: s__Neisseria gonorrhoeae
     
-  - name: test_gono_WHOQ_completeGenome_trustMultiCopy
+  - name: test_ngono_WHOQ_completeGenome_trustMultiCopy
     input: tests/data/input/test_ngono_WHOQ_completeGenome.tsv
     organism: s__Neisseria gonorrhoeae
     trust-multi-copy: true
